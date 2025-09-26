@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan - Dashboard Akademik</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        .light-mode {
+            --bg-color: #f8f9fa;
+            --sidebar-bg: #ffffff;
+            --main-bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --text-secondary: #666666;
+            --border-color: #e9ecef;
+            --hover-bg: #f1f3f4;
+            --input-bg: #ffffff;
+            --btn-primary: #007bff;
+            --btn-secondary: #6c757d;
+            --modal-bg: rgba(0, 0, 0, 0.5);
+            --modal-content-bg: #ffffff;
+        }
+        .light-mode body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+        .light-mode .sidebar {
+            background-color: var(--sidebar-bg);
+            color: var(--text-color);
+        }
+        .light-mode .main-content {
+            background-color: var(--main-bg);
+        }
+        .light-mode .data-card {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+        }
+        .light-mode .search-wrapper input {
+            background-color: var(--input-bg);
+            color: var(--text-color);
+        }
+        .light-mode table th, .light-mode table td {
+            color: var(--text-color);
+        }
+        .light-mode .modal-content {
+            background-color: var(--modal-content-bg);
+            color: var(--text-color);
+        }
+        .light-mode .btn-primary {
+            background-color: var(--btn-primary);
+        }
+        .light-mode .btn-secondary {
+            background-color: var(--btn-secondary);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="ri-graduation-cap-fill"></i>
+                <span>Akademik</span>
+            </div>
+            <i class="ri-menu-line" id="menu-toggle"></i>
+        </div>
+
+        <div class="sidebar-menu">
+            <ul>
+                <li>
+                    <a href="index.html">
+                        <i class="ri-home-5-line"></i>
+                        <span>Beranda</span>
+                    </a>
+                </li>
+                <li class="menu-item-dropdown"> 
+                    <a href="index.html">
+                        <i class="ri-database-2-line"></i>
+                        <span>Data</span>
+                        <i class="ri-arrow-down-s-line dropdown-icon"></i>
+                    </a>
+                    <ul class="submenu">
+                        <li><a href="data_siswa.html">Siswa</a></li>
+                        <li><a href="data_kelas.html">Kelas</a></li>
+                        <li><a href="data_jurusan.html">Jurusan</a></li> 
+                    </ul>
+                </li>
+                <li>
+                    <a href="pengaturan.html" class="active">
+                        <i class="ri-settings-3-line"></i>
+                        <span>Pengaturan</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="sidebar-profile">
+             <img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="User Profile">
+             <div class="profile-details">
+                <span class="profile-name">Admin User</span>
+                <span class="profile-role">Administrator</span>
+             </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <header class="main-header">
+            <h1>Pengaturan Akun & Tampilan</h1>
+            </header>
+
+        <section class="content-body">
+            <div class="data-card settings-card">
+                <h2>Profil Pengguna</h2>
+                <form class="settings-form">
+                    <div class="form-group">
+                        <label for="nama-lengkap">Nama Lengkap</label>
+                        <input type="text" id="nama-lengkap" value="Admin User">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Alamat Email</label>
+                        <input type="email" id="email" value="admin@sekolah.id">
+                    </div>
+                     <div class="form-group">
+                        <label for="password">Ganti Password</label>
+                        <input type="password" id="password" placeholder="Masukkan password baru">
+                    </div>
+                    <button type="submit" class="btn-primary">Simpan Perubahan</button>
+                </form>
+            </div>
+
+            <div class="data-card settings-card">
+                <h2>Preferensi Tampilan</h2>
+                <div class="option-item">
+                    <div>
+                        <h4>Mode Gelap</h4>
+                        <p>Aktifkan mode gelap untuk tampilan yang lebih nyaman</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="darkMode">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="option-item">
+                    <div>
+                        <h4>Notifikasi</h4>
+                        <p>Dapatkan notifikasi untuk pembaruan data</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="notifications">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="option-item">
+                    <div>
+                        <h4>Analytics</h4>
+                        <p>Kirim data penggunaan untuk analisis</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="analytics">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <footer class="main-footer">
+            <p>Copyright &copy; 2025 - Kelompok Sofa X PPLG 3</p>
+        </footer>
+    </main>
+</div>
+
+<script>
+    // Existing sidebar script
+    document.querySelectorAll('.menu-item-dropdown > a').forEach(item => {
+        item.addEventListener('click', event => {
+            event.preventDefault();
+            const parent = item.parentElement;
+            if (!parent.classList.contains('open')) {
+                // Tutup dropdown lain jika ada
+                document.querySelectorAll('.menu-item-dropdown.open').forEach(openItem => {
+                    if(openItem !== parent) {
+                        openItem.classList.remove('open');
+                    }
+                });
+            }
+            parent.classList.toggle('open');
+        });
+    });
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const sidebar = document.querySelector('.sidebar');
+    menuToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('mobile-open');
+    });
+
+    // Settings functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        // Load profile settings
+        const name = localStorage.getItem('profileName') || 'Admin User';
+        const email = localStorage.getItem('profileEmail') || 'admin@sekolah.id';
+        document.getElementById('nama-lengkap').value = name;
+        document.getElementById('email').value = email;
+        // Update sidebar profile
+        document.querySelector('.profile-name').textContent = name;
+
+        // Load toggle settings
+        const toggles = document.querySelectorAll('.switch input[type="checkbox"]');
+        toggles.forEach(toggle => {
+            const key = toggle.id;
+            const value = localStorage.getItem(key) === 'true';
+            toggle.checked = value;
+            if (key === 'darkMode') {
+                if (!value) {
+                    document.body.classList.add('light-mode');
+                }
+            }
+        });
+    });
+
+    // Save profile on form submit
+    document.querySelector('.settings-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('nama-lengkap').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        localStorage.setItem('profileName', name);
+        localStorage.setItem('profileEmail', email);
+        if (password) {
+            alert('Password berhasil diubah!');
+        }
+        alert('Pengaturan profil disimpan!');
+        // Update sidebar profile
+        document.querySelector('.profile-name').textContent = name;
+    });
+
+    // Save toggle settings on change
+    document.addEventListener('change', function(e) {
+        if (e.target.type === 'checkbox' && e.target.closest('.switch')) {
+            const key = e.target.id;
+            localStorage.setItem(key, e.target.checked);
+            if (key === 'darkMode') {
+                if (e.target.checked) {
+                    document.body.classList.remove('light-mode');
+                } else {
+                    document.body.classList.add('light-mode');
+                }
+            }
+            alert('Pengaturan tampilan disimpan!');
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Siswa - Dashboard Akademik</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        .light-mode {
+            --bg-color: #f8f9fa;
+            --sidebar-bg: #ffffff;
+            --main-bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --text-secondary: #666666;
+            --border-color: #e9ecef;
+            --hover-bg: #f1f3f4;
+            --input-bg: #ffffff;
+            --btn-primary: #007bff;
+            --btn-secondary: #6c757d;
+            --modal-bg: rgba(0, 0, 0, 0.5);
+            --modal-content-bg: #ffffff;
+        }
+        .light-mode body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+        .light-mode .sidebar {
+            background-color: var(--sidebar-bg);
+            color: var(--text-color);
+        }
+        .light-mode .main-content {
+            background-color: var(--main-bg);
+        }
+        .light-mode .data-card {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+        }
+        .light-mode .search-wrapper input {
+            background-color: var(--input-bg);
+            color: var(--text-color);
+        }
+        .light-mode table th, .light-mode table td {
+            color: var(--text-color);
+        }
+        .light-mode .modal-content {
+            background-color: var(--modal-content-bg);
+            color: var(--text-color);
+        }
+        .light-mode .btn-primary {
+            background-color: var(--btn-primary);
+        }
+        .light-mode .btn-secondary {
+            background-color: var(--btn-secondary);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="ri-graduation-cap-fill"></i>
+                <span>Akademik</span>
+            </div>
+            <i class="ri-menu-line" id="menu-toggle"></i>
+        </div>
+
+        <div class="sidebar-menu">
+            <ul>
+                <li>
+                    <a href="index.html"> <i class="ri-home-5-line"></i>
+                        <span>Beranda</span>
+                    </a>
+                </li>
+                <li class="menu-item-dropdown open"> <a href="#">
+                        <i class="ri-database-2-line"></i>
+                        <span>Data</span>
+                        <i class="ri-arrow-down-s-line dropdown-icon"></i>
+                    </a>
+                    <ul class="submenu">
+                        <li><a href="data_siswa.html" class="active">Siswa</a></li> <li><a href="data_kelas.html">Kelas</a></li>
+                        <li><a href="data_jurusan.html">Jurusan</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="pengaturan.html">
+                        <i class="ri-settings-3-line"></i>
+                        <span>Pengaturan</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="sidebar-profile">
+             <img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="User Profile">
+             <div class="profile-details">
+                <span class="profile-name">Admin User</span>
+                <span class="profile-role">Administrator</span>
+             </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <header class="main-header">
+            <h1>Manajemen Data Siswa</h1>
+            <div class="search-wrapper">
+                <i class="ri-search-line"></i>
+                <input type="search" placeholder="Cari siswa berdasarkan nama atau NIS...">
+            </div>
+        </header>
+
+        <section class="content-body">
+            <div class="data-card">
+                <div class="card-header">
+                    <h2>Daftar Siswa Terdaftar</h2>
+                    <button class="btn-primary">
+                        <i class="ri-add-line"></i> Tambah Siswa Baru
+                    </button>
+                </div>
+                <div class="card-body">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>NIS</th>
+                                <th>Nama Lengkap</th>
+                                <th>Kelas</th>
+                                <th>Jurusan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>10203001</td>
+                                <td>Aisyah Chyntia Devantara</td>
+                                <td>X</td>
+                                <td>Pengembangan Perangkat Lunak</td>
+                                <td>
+                                    <button class="action-btn edit"><i class="ri-pencil-line"></i></button>
+                                    <button class="action-btn delete"><i class="ri-delete-bin-line"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>10203002</td>
+                                <td>Faneza Putri</td>
+                                <td>XI</td>
+                                <td>Pengembangan Perangkat Lunak</td>
+                                <td>
+                                    <button class="action-btn edit"><i class="ri-pencil-line"></i></button>
+                                    <button class="action-btn delete"><i class="ri-delete-bin-line"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>10203003</td>
+                                <td>Siti Salwa Aulia</td>
+                                <td>XI</td>
+                                <td>Pengembangan Perangkat Lunak</td>
+                                <td>
+                                    <button class="action-btn edit"><i class="ri-pencil-line"></i></button>
+                                    <button class="action-btn delete"><i class="ri-delete-bin-line"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>10203004</td>
+                                <td>Oktavia Indriani</td>
+                                <td>X</td>
+                                <td>Pengembangan Perangkat Lunak</td>
+                                <td>
+                                    <button class="action-btn edit"><i class="ri-pencil-line"></i></button>
+                                    <button class="action-btn delete"><i class="ri-delete-bin-line"></i></button>
+                                </td>
+                            </tr>
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <!-- Modal for adding new student -->
+<div id="addStudentModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Tambah Siswa Baru</h3>
+            <span class="close">&times;</span>
+        </div>
+        <form id="addStudentForm">
+            <div class="form-group">
+                <label for="nis">NIS:</label>
+                <input type="text" id="nis" name="nis" required>
+            </div>
+            <div class="form-group">
+                <label for="nama">Nama Lengkap:</label>
+                <input type="text" id="nama" name="nama" required>
+            </div>
+            <div class="form-group">
+                <label for="kelas">Kelas:</label>
+                <select id="kelas" name="kelas" required>
+                    <option value="">Pilih Kelas</option>
+                    <option value="X">X</option>
+                    <option value="XI">XI</option>
+                    <option value="XII">XII</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="jurusan">Jurusan:</label>
+                <select id="jurusan" name="jurusan" required>
+                    <option value="">Pilih Jurusan</option>
+                    <option value="Rekayasa Perangkat Lunak">Rekayasa Perangkat Lunak</option>
+                    <option value="Teknik Komputer & Jaringan">Teknik Komputer & Jaringan</option>
+                    <option value="Desain Komunikasi Visual">Desain Komunikasi Visual</option>
+                </select>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Tambah</button>
+                <button type="button" class="btn-secondary" id="cancelBtn">Batal</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+        <footer class="main-footer">
+            <p>Copyright &copy; 2025 - Kelompok Sofa X PPLG 3</p>
+        </footer>
+    </main>
+</div>
+
+<script>
+    // Existing sidebar script
+    document.querySelectorAll('.menu-item-dropdown > a').forEach(item => {
+        item.addEventListener('click', event => {
+            event.preventDefault();
+            const parent = item.parentElement;
+            if (!parent.classList.contains('open')) {
+                // Tutup dropdown lain jika ada
+                document.querySelectorAll('.menu-item-dropdown.open').forEach(openItem => {
+                    if(openItem !== parent) {
+                        openItem.classList.remove('open');
+                    }
+                });
+            }
+            parent.classList.toggle('open');
+        });
+    });
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const sidebar = document.querySelector('.sidebar');
+    menuToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('mobile-open');
+    });
+
+    // Modal functionality
+    const modal = document.getElementById('addStudentModal');
+    const btn = document.querySelector('.btn-primary'); // The "Tambah Siswa Baru" button
+    const span = document.getElementsByClassName('close')[0];
+    const cancelBtn = document.getElementById('cancelBtn');
+    const form = document.getElementById('addStudentForm');
+    const tbody = document.querySelector('tbody');
+    let editingRow = null; // Track which row is being edited
+
+    // Show modal for adding
+    btn.onclick = function() {
+        editingRow = null;
+        document.querySelector('.modal-header h3').textContent = 'Tambah Siswa Baru';
+        document.querySelector('button[type="submit"]').textContent = 'Tambah';
+        modal.style.display = 'block';
+        form.reset();
+    }
+
+    // Close modal
+    span.onclick = function() {
+        modal.style.display = 'none';
+        form.reset();
+        editingRow = null;
+    }
+
+    cancelBtn.onclick = function() {
+        modal.style.display = 'none';
+        form.reset();
+        editingRow = null;
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = 'none';
+            form.reset();
+            editingRow = null;
+        }
+    }
+
+    // Handle form submission
+    form.onsubmit = function(event) {
+        event.preventDefault();
+        
+        const nis = document.getElementById('nis').value;
+        const nama = document.getElementById('nama').value;
+        const kelas = document.getElementById('kelas').value;
+        const jurusan = document.getElementById('jurusan').value;
+        
+        if (editingRow) {
+            // Update existing row
+            editingRow.cells[0].textContent = nis;
+            editingRow.cells[1].textContent = nama;
+            editingRow.cells[2].textContent = kelas;
+            editingRow.cells[3].textContent = jurusan;
+        } else {
+            // Create new row
+            const newRow = tbody.insertRow();
+            newRow.innerHTML = `
+                <td>${nis}</td>
+                <td>${nama}</td>
+                <td>${kelas}</td>
+                <td>${jurusan}</td>
+                <td>
+                    <button class="action-btn edit"><i class="ri-pencil-line"></i></button>
+                    <button class="action-btn delete"><i class="ri-delete-bin-line"></i></button>
+                </td>
+            `;
+            // Add event listeners to new buttons
+            addButtonListeners(newRow);
+        }
+
+        // Reapply search filter after add/edit
+        filterTable();
+
+        // Close modal and reset form
+        modal.style.display = 'none';
+        form.reset();
+        editingRow = null;
+    }
+
+    // Function to add event listeners to edit and delete buttons
+    function addButtonListeners(row) {
+        const editBtn = row.querySelector('.edit');
+        const deleteBtn = row.querySelector('.delete');
+        
+        editBtn.onclick = function() {
+            editingRow = row;
+            document.querySelector('.modal-header h3').textContent = 'Edit Siswa';
+            document.querySelector('button[type="submit"]').textContent = 'Update';
+            
+            // Pre-fill form
+            document.getElementById('nis').value = row.cells[0].textContent;
+            document.getElementById('nama').value = row.cells[1].textContent;
+            document.getElementById('kelas').value = row.cells[2].textContent;
+            document.getElementById('jurusan').value = row.cells[3].textContent;
+            
+            modal.style.display = 'block';
+        }
+        
+        deleteBtn.onclick = function() {
+            if (confirm('Apakah Anda yakin ingin menghapus siswa ini?')) {
+                row.remove();
+            }
+        }
+    }
+
+    // Add event listeners to existing buttons
+    document.querySelectorAll('tbody tr').forEach(addButtonListeners);
+
+    // Search functionality
+    const searchInput = document.querySelector('.search-wrapper input');
+
+    function filterTable() {
+        const searchTerm = searchInput.value.toLowerCase();
+        const rows = tbody.querySelectorAll('tr');
+        rows.forEach(row => {
+            const nis = row.cells[0].textContent.toLowerCase();
+            const nama = row.cells[1].textContent.toLowerCase();
+            if (nis.includes(searchTerm) || nama.includes(searchTerm)) {
+                row.style.display = 'table-row';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+
+    searchInput.addEventListener('input', filterTable);
+
+    // Theme and profile loading
+    document.addEventListener('DOMContentLoaded', function() {
+        // Load profile
+        const name = localStorage.getItem('profileName') || 'Admin User';
+        document.querySelector('.profile-name').textContent = name;
+
+        // Load theme
+        const darkMode = localStorage.getItem('darkMode') === 'true';
+        if (!darkMode) {
+            document.body.classList.add('light-mode');
+        }
+    });
+</script>
+
+
+
+</body>
+</html>

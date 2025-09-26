@@ -1,0 +1,833 @@
+/* Import Font */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+/* Variabel CSS */
+:root {
+    --bg-dark: #1a1a2e;
+    --bg-dark-secondary: #16213e;
+    --bg-light: #e9ecef;
+    --primary-accent: #0f3460;
+    --accent-color: #537895;
+    --text-light: #e3e3e3;
+    --text-muted: #a9a9a9;
+    --white: #ffffff;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark-secondary);
+    color: var(--text-light);
+}
+
+.container {
+    display: flex;
+}
+
+/* --- Sidebar / Navigasi --- */
+.sidebar {
+    width: 250px;
+    background: var(--bg-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: width 0.3s ease;
+    z-index: 100;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    border-bottom: 1px solid var(--primary-accent);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    color: var(--white);
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.logo i {
+    font-size: 28px;
+    margin-right: 10px;
+    color: var(--accent-color);
+}
+
+#menu-toggle {
+    display: none; /* Sembunyikan di desktop */
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.sidebar-menu {
+    flex-grow: 1;
+    list-style: none;
+    padding: 20px 0;
+}
+
+.sidebar-menu ul {
+    list-style: none;
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+    font-weight: 500;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
+    background-color: var(--primary-accent);
+    color: var(--white);
+}
+
+.sidebar-menu a i {
+    font-size: 20px;
+    margin-right: 15px;
+}
+
+/* Dropdown */
+.submenu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-in-out;
+    background: rgba(0,0,0,0.2);
+}
+
+.menu-item-dropdown.open .submenu {
+    max-height: 200px; /* Sesuaikan jika item lebih banyak */
+}
+.menu-item-dropdown.open .dropdown-icon {
+    transform: rotate(180deg);
+}
+.submenu a {
+    padding-left: 55px; /* Indentasi submenu */
+}
+
+.dropdown-icon {
+    margin-left: auto;
+    transition: transform 0.3s;
+}
+
+.sidebar-profile {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    border-top: 1px solid var(--primary-accent);
+}
+
+.sidebar-profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+}
+
+.profile-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-name {
+    font-weight: 600;
+    color: var(--white);
+}
+
+.profile-role {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* --- Konten Utama --- */
+.main-content {
+    flex-grow: 1;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.main-header h1 {
+    font-weight: 500;
+}
+
+.search-wrapper {
+    display: flex;
+    align-items: center;
+    background-color: var(--bg-dark);
+    padding: 8px 15px;
+    border-radius: 20px;
+    min-width: 300px;
+}
+
+.search-wrapper i {
+    color: var(--text-muted);
+}
+
+.search-wrapper input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-light);
+    margin-left: 10px;
+    width: 100%;
+}
+
+.content-body {
+    flex-grow: 1;
+}
+
+.info-card {
+    background: var(--bg-dark);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.info-card h2 {
+    color: var(--white);
+    margin-bottom: 10px;
+}
+
+.main-footer {
+    text-align: center;
+    margin-top: 25px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* --- Responsif --- */
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        left: -250px;
+        width: 250px;
+    }
+    .sidebar.mobile-open {
+        left: 0;
+    }
+    .main-content {
+        width: 100%;
+    }
+    #menu-toggle {
+        display: block;
+    }
+    .search-wrapper {
+        display: none;
+    }
+}
+/* --- Tambahan untuk Halaman Data Siswa --- */
+
+.data-card {
+    background: var(--bg-dark);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.card-header h2 {
+    color: var(--white);
+    font-weight: 500;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: var(--white);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #6a9ac4; /* Warna aksen yang sedikit lebih terang */
+}
+
+.card-body {
+    overflow-x: auto; /* Agar tabel bisa di-scroll di layar kecil */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+table thead {
+    background-color: var(--primary-accent);
+}
+
+table th, table td {
+    padding: 12px 15px;
+    vertical-align: middle;
+}
+
+table th {
+    color: var(--white);
+    font-weight: 500;
+}
+
+table tbody tr {
+    border-bottom: 1px solid var(--primary-accent);
+}
+
+table tbody tr:last-child {
+    border-bottom: none;
+}
+
+table tbody tr:hover {
+    background-color: var(--bg-dark-secondary);
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 18px;
+    cursor: pointer;
+    margin: 0 5px;
+    transition: color 0.2s;
+}
+
+.action-btn.edit:hover {
+    color: #3498db; /* Biru */
+}
+
+.action-btn.delete:hover {
+    color: #e74c3c; /* Merah */
+}
+
+/* --- Tambahan untuk Halaman Pengaturan --- */
+
+.settings-card {
+    margin-bottom: 25px;
+}
+
+.settings-card h2 {
+    color: var(--white);
+    font-weight: 500;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--primary-accent);
+}
+
+.settings-form .form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.settings-form label {
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.settings-form input {
+    background-color: var(--bg-dark-secondary);
+    border: 1px solid var(--primary-accent);
+    color: var(--text-light);
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.settings-form input:focus {
+    border-color: var(--accent-color);
+}
+
+/* Pengaturan Tampilan */
+.option-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--primary-accent);
+}
+.option-item:last-child {
+    border-bottom: none;
+}
+
+/* Toggle Switch */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--bg-dark-secondary);
+    transition: .4s;
+    border: 1px solid var(--primary-accent);
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 3px;
+    background-color: var(--text-muted);
+    transition: .4s;
+}
+
+input:checked + .slider {
+    background-color: var(--accent-color);
+}
+
+input:checked + .slider:before {
+    transform: translateX(21px);
+    background-color: white;
+}
+
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+
+/* --- Tambahan untuk Modal Pop-up --- */
+.modal {
+    display: none; /* Sembunyi secara default */
+    position: fixed; 
+    z-index: 1001; /* Tampil di paling depan */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.6); /* Latar belakang gelap transparan */
+}
+
+.modal-content {
+    background-color: var(--bg-dark);
+    margin: 10% auto; /* Posisi di tengah, sedikit dari atas */
+    padding: 25px;
+    border: 1px solid var(--primary-accent);
+    width: 90%;
+    max-width: 500px;
+    border-radius: 10px;
+    position: relative;
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.9);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--primary-accent);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    color: var(--white);
+    font-weight: 500;
+}
+
+.close-btn {
+    color: var(--text-muted);
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: var(--white);
+}
+
+.modal-form .form-group {
+    margin-bottom: 15px;
+}
+
+.modal-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.modal-form input, .modal-form select {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--bg-dark-secondary);
+    border: 1px solid var(--primary-accent);
+    border-radius: 6px;
+    color: var(--text-light);
+    font-size: 15px;
+}
+.modal-form input:focus, .modal-form select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+.modal-footer {
+    text-align: right;
+    margin-top: 25px;
+}
+/* --- Tambahan untuk Kartu Statistik di Beranda --- */
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.stat-card {
+    background: var(--bg-dark);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: transform 0.3s ease;
+}
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card .icon-wrapper {
+    font-size: 28px;
+    color: var(--white);
+    background-color: var(--primary-accent);
+    min-width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.stat-card .info h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--white);
+    margin: 0;
+}
+.stat-card .info h3 {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--text-muted);
+    margin: 0;
+}
+/* --- Tambahan untuk Modal Pop-up --- */
+.modal {
+    display: none; /* Sembunyi secara default */
+    position: fixed; 
+    z-index: 1001; /* Tampil di paling depan */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.6); /* Latar belakang gelap transparan */
+}
+
+.modal-content {
+    background-color: var(--bg-dark);
+    margin: 10% auto; /* Posisi di tengah, sedikit dari atas */
+    padding: 25px;
+    border: 1px solid var(--primary-accent);
+    width: 90%;
+    max-width: 500px;
+    border-radius: 10px;
+    position: relative;
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.9);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--primary-accent);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    color: var(--white);
+    font-weight: 500;
+}
+
+.close-btn {
+    color: var(--text-muted);
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: var(--white);
+}
+
+.modal-form .form-group {
+    margin-bottom: 15px;
+}
+
+.modal-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.modal-form input, .modal-form select {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--bg-dark-secondary);
+    border: 1px solid var(--primary-accent);
+    border-radius: 6px;
+    color: var(--text-light);
+    font-size: 15px;
+}
+.modal-form input:focus, .modal-form select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+.modal-footer {
+    text-align: right;
+    margin-top: 25px;
+}
+
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 0;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 8px;
+}
+
+.modal-header {
+    padding: 20px;
+    background-color: #f1f1f1;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    margin: 0;
+}
+
+.close {
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    padding: 0 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.form-actions {
+    padding: 20px;
+    text-align: right;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 0;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 8px;
+}
+
+.modal-header {
+    padding: 20px;
+    background-color: #f1f1f1;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    margin: 0;
+}
+
+.close {
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    padding: 0 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.form-actions {
+    padding: 20px;
+    text-align: right;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
